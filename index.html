@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A2A44">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PUJA LIBRE">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <title>PUJA LIBRE | Subastas en Vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0A2A44;
+      --primary-light: #154368;
+      --accent: #FF6B00;
+      --accent-hover: #E05E00;
+      --blue: #2563EB;
+      --green: #10B981;
+      --red: #EF4444;
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 14px rgba(10,42,68,0.08);
+      --shadow-lg: 0 12px 28px rgba(10,42,68,0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px !important;
+      line-height: 1.45;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--primary);
+      color: #E2E8F0;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar a {
+      color: #FFFFFF;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .topbar a:hover { opacity: 0.8; text-decoration: underline; }
+    .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .badge-cart {
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Header Sticky */
+    .header-wrapper {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .header {
+      padding: 12px 0;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .logo i { color: #E53238; font-style: normal; }
+    .logo b { color: #0064D2; }
+    .logo span.y { color: #F5AF02; }
+    .logo em { color: #86B817; font-style: normal; }
+    .logo .libre {
+      background: linear-gradient(135deg, #FF6B00, #FF8E3C);
+      color: #fff;
+      font-size: 13px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      margin-left: 2px;
+    }
+
+    /* Search Box */
+    .search {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #F3F4F6;
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      padding: 4px 4px 4px 16px;
+      min-width: 240px;
+      transition: all 0.2s;
+    }
+    .search:focus-within {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(10,42,68,0.1);
+    }
+    .search input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      margin: 0;
+    }
+    .search button {
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .search button:hover { background: var(--primary-light); }
+
+    /* Categories Bar */
+    .catbar {
+      padding: 10px 0 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .catbar::-webkit-scrollbar { display: none; }
+    .catbar span {
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #F3F4F6;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .catbar span:hover { background: #E5E7EB; color: var(--text); }
+    .catbar span.on {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(10,42,68,0.2);
+    }
+
+    /* Hero / Guide Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #164873 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-banner h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
+    .hero-banner p { margin: 0; font-size: 13px; color: #CBD5E1; }
+    .btn-guide {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255,107,0,0.35);
+      transition: transform 0.15s, background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-guide:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 18px 0 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .h2 { font-size: 20px; font-weight: 800; margin: 0; color: var(--primary); }
+    .sub {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media(max-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media(max-width: 680px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: #CBD5E1;
+    }
+    .thumb {
+      height: 185px;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .thumb .emoji-thumb { font-size: 64px; }
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(10,42,68,0.82);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      height: 38px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      color: var(--text);
+    }
+    .cond { font-size: 11.5px; color: var(--text-muted); margin: 5px 0 8px; }
+    .price-box { margin-top: auto; }
+    .price-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700; }
+    .price { font-size: 20px; font-weight: 800; color: var(--primary); margin: 1px 0 4px; }
+    .bids { font-size: 11.5px; color: var(--blue); font-weight: 600; }
+    .time-pill {
+      margin-top: 8px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .time-pill.ok { background: #ECFDF5; color: #047857; }
+    .time-pill.warn { background: #FFFBEB; color: #B45309; }
+
+    /* Trust Footer Box */
+    .trust-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 24px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .trust-box h3 { margin: 0 0 12px; font-size: 16px; color: var(--primary); }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media(max-width: 700px) { .trust-grid { grid-template-columns: 1fr; } }
+    .trust-item {
+      background: #F8FAFC;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .azul { background: var(--blue); color: #fff; }
+    .azul:hover { background: #1D4ED8; }
+    .negro { background: var(--primary); color: #fff; }
+    .negro:hover { background: var(--primary-light); }
+    .naranja { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(255,107,0,0.28); }
+    .naranja:hover { background: var(--accent-hover); }
+    .verde { background: var(--green); color: #fff; }
+    .btn-ghost { background: #F1F5F9; color: var(--text); }
+    .btn-ghost:hover { background: #E2E8F0; }
+
+    /* Status Badges */
+    .st-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .st-win { background: #DCFCE7; color: #166534; }
+    .st-out { background: #FEF3C7; color: #92400E; }
+    .st-end { background: #FEE2E2; color: #991B1B; }
+    .st-act { background: #DBEAFE; color: #1E40AF; }
+
+    /* Item list inside modals */
+    .item-row-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      margin: 10px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .item-mini-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 30px;
+    }
+    .item-mini-thumb img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      margin: 20px auto;
+      max-width: 740px;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: modalIn 0.2s ease-out;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { margin: 0; font-size: 18px; color: var(--primary); font-weight: 800; }
+    .close-x {
+      background: #F1F5F9;
+      border: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .close-x:hover { background: #E2E8F0; color: var(--text); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin: 6px 0 12px;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    label { font-size: 12.5px; font-weight: 700; color: var(--primary); display: block; margin-top: 4px; }
+
+    .detail { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; }
+    @media(max-width: 700px) { .detail { grid-template-columns: 1fr; } }
+
+    .hist-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 12px;
+      margin: 12px 0;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .hist-row {
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hist-row:last-child { border-bottom: 0; }
+
+    /* Bottom App Navigation */
+    .app-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 900;
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.05);
+    }
+    .app-bottom button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: inherit;
+      transition: color 0.15s;
+    }
+    .app-bottom button.active { color: var(--accent); font-weight: 800; }
+    .app-bottom .ico { font-size: 20px; line-height: 1; transition: transform 0.15s; }
+    .app-bottom button.active .ico { transform: scale(1.15); }
+    @media(min-width: 800px) {
+      .app-bottom {
+        max-width: 520px;
+        margin: 0 auto;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 18px 18px 0 0;
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span id="saludo">Cargando...</span>
+      <div class="nav-links">
+        <a onclick="abrirVender()">+ Vender</a>
+        <a onclick="verMisPujas()">🔨 Mis Pujas</a>
+        <a onclick="verMis()">Mis Productos</a>
+        <a onclick="verGanados()">Ganados</a>
+        <a onclick="verCarrito()">🛒 <span class="badge-cart" id="cc">0</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera fija + Categorías -->
+  <div class="header-wrapper">
+    <div class="wrap">
+      <div class="header">
+        <div class="logo" onclick="filtro='Todos';renderCats();render()">
+          <i>p</i><b>u</b><span class="y">j</span><em>a</em> <span class="libre">LIBRE</span>
+        </div>
+        <div class="search">
+          <input id="busc" placeholder="Buscar subastas: audífonos, ropa, hogar..." oninput="render()">
+          <button onclick="render()">Buscar</button>
+        </div>
+        <button class="btn btn-ghost" onclick="cargarFB()" title="Actualizar subastas">🔄 Actualizar</button>
+      </div>
+      <div class="catbar" id="cats"></div>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div class="wrap">
+    <!-- Banner Guía -->
+    <div class="hero-banner">
+      <div>
+        <h2>🔨 Subastas en vivo con pago protegido por Yappy</h2>
+        <p>Pujar es gratis. Solo paga el ganador al finalizar el reloj.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn negro" style="border:1px solid rgba(255,255,255,0.25);border-radius:999px" onclick="verMisPujas()">🔨 Ver mis pujas</button>
+        <button class="btn-guide" onclick="comoFunciona()">❓ ¿Cómo funciona todo?</button>
+      </div>
+    </div>
+
+    <!-- Encabezado de Subastas -->
+    <div class="sec-head">
+      <h1 class="h2">Subastas activas</h1>
+      <div class="sub" id="estado">Conectando...</div>
+    </div>
+
+    <!-- Grilla de Productos -->
+    <div class="grid" id="lista"></div>
+
+    <!-- Garantías -->
+    <div class="trust-box">
+      <h3>🛡️ ¿Cómo te protege PUJA LIBRE?</h3>
+      <div class="trust-grid">
+        <div class="trust-item"><b>Precio de Reserva:</b> Si la puja no alcanza el mínimo del vendedor, el artículo no se vende.</div>
+        <div class="trust-item"><b>Solo Puja Real:</b> Sin compras directas ocultas; todos compiten en igualdad de condiciones.</div>
+        <div class="trust-item"><b>Intermediario Seguro:</b> Pagas por Yappy a PUJA LIBRE. Tu número celular nunca se expone.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Genérico -->
+  <div class="modal" id="m">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="mt"></h3>
+        <button class="close-x" onclick="cerrar()">✕</button>
+      </div>
+      <div id="mb"></div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle Producto -->
+  <div class="modal" id="md">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Detalle de la subasta</h3>
+        <button class="close-x" onclick="cerrarD()">✕</button>
+      </div>
+      <div id="db"></div>
+    </div>
+  </div>
+
+  <script>
+    var DB = "https://puja-libre-9be70-default-rtdb.firebaseio.com";
+    var cats = ["Todos", "Ropa", "Belleza", "Electrónica", "Hogar", "Packs", "Deportes", "Otros"];
+    var filtro = "Todos";
+    var productos = [
+      { id: "demo1", nombre: "Vestido Moana 130 - Ejemplo", puja: 14.99, precioInicial: 5, reserva: 15, precioFinal: 25, categoria: "Ropa", fin: Date.now() + 3600000 * 5, imgs: ["👗"], desc: "Vestido nuevo.", vendedor: "Bellas Queen" },
+      { id: "demo2", nombre: "Suéter Bellas Queen Negro/Fucsia", puja: 22, precioInicial: 10, reserva: 18, precioFinal: 32, categoria: "Ropa", fin: Date.now() + 3600000 * 8, imgs: ["🧥"], desc: "Suéter hecho a mano.", vendedor: "Bellas Queen" }
+    ];
+    var user = null;
+    try { user = JSON.parse(sessionStorage.getItem("puja_user") || "null"); } catch (e) { user = null; }
+    var carrito = [];
+    try { carrito = JSON.parse(sessionStorage.getItem("puja_carrito") || "[]"); } catch (e) { carrito = []; }
+    var foto1 = "", foto2 = "";
+
+    function el(id) { return document.getElementById(id); }
+    function abrir(t, h) { el("mt").innerText = t; el("mb").innerHTML = h; el("m").style.display = "block"; }
+    function cerrar() { el("m").style.display = "none"; }
+    function cerrarD() { el("md").style.display = "none"; }
+
+    function miniThumb(p) {
+      var img = p && p.imgs ? p.imgs[0] : "📦";
+      if (img && String(img).indexOf("data:") === 0) {
+        return "<div class='item-mini-thumb'><img src='" + img + "'></div>";
+      }
+      return "<div class='item-mini-thumb'>" + (img || "📦") + "</div>";
+    }
+
+    function fmt(ms) {
+      if (ms <= 0) return "Terminada";
+      var d = Math.floor(ms / 86400000),
+          h = Math.floor(ms % 86400000 / 3600000),
+          m = Math.floor(ms % 3600000 / 60000),
+          s = Math.floor(ms % 60000 / 1000);
+      return d + "d " + String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function claseTiempo(ms) {
+      if (ms <= 0) return "";
+      if (ms < 3600000) return "warn";
+      return "ok";
+    }
+
+    function barra() {
+      if (user) {
+        el("saludo").innerHTML = "👋 Hola, <b>" + user.n + "</b> &nbsp;·&nbsp; <a onclick='salir()'>Salir</a>";
+      } else {
+        el("saludo").innerHTML = "<a onclick='abrirLogin()'>Inicia sesión</a> &nbsp;o&nbsp; <a onclick='abrirRegistro()'>Regístrate gratis</a>";
+      }
+      el("cc").innerText = carrito.length;
+    }
+
+    function salir() {
+      sessionStorage.removeItem("puja_user");
+      user = null;
+      barra();
+    }
+
+    function renderCats() {
+      el("cats").innerHTML = cats.map(function (c) {
+        return "<span class='" + (c == filtro ? "on" : "") + "' onclick=\"filtro='" + c + "';renderCats();render()\">" + c + "</span>";
+      }).join("");
+    }
+
+    function render() {
+      var q = (el("busc").value || "").toLowerCase();
+      var h = "";
+      for (var i = 0; i < productos.length; i++) {
+        var p = productos[i];
+        if (filtro != "Todos" && p.categoria != filtro) continue;
+        if (q && p.nombre.toLowerCase().indexOf(q) < 0) continue;
+        var img = p.imgs[0];
+        var th = (img && img.indexOf("data:") == 0)
+          ? "<img src='" + img + "' alt='" + p.nombre + "'>"
+          : "<div class='emoji-thumb'>" + img + "</div>";
+        var diff = p.fin - Date.now();
+        h += "<div class='card' onclick='abrirDetalle(\"" + p.id + "\")'>" +
+               "<div class='thumb'><span class='cat-tag'>" + p.categoria + "</span>" + th + "</div>" +
+               "<div class='body'>" +
+                 "<div class='title'>" + p.nombre + "</div>" +
+                 "<div class='cond'>Por <b>" + p.vendedor + "</b></div>" +
+                 "<div class='price-box'>" +
+                   "<div class='price-label'>Puja actual</div>" +
+                   "<div class='price'>US $" + Number(p.puja).toFixed(2) + "</div>" +
+                   "<div class='bids'>" + (p.duracionDias || 6) + " días · Reserva $" + p.reserva + "</div>" +
+                   "<div class='time-pill " + claseTiempo(diff) + "'><span>⏱️ Quedan</span><b><span class='cuenta' data-fin='" + p.fin + "'>" + fmt(diff) + "</span></b></div>" +
+                 "</div>" +
+               "</div>" +
+             "</div>";
+      }
+      el("lista").innerHTML = h || "<div style='grid-column:1/-1;text-align:center;padding:40px;background:#fff;border-radius:14px;color:#6B7280'>No se encontraron subastas en esta categoría.</div>";
+    }
+
+    function abrirLogin() {
+      abrir("Inicia sesión",
+        "<label>Usuario</label><input id='lu' placeholder='Tu nombre de usuario'>" +
+        "<label>Contraseña</label><input id='lp' type='password' placeholder='••••••••'>" +
+        "<button class='btn azul' style='width:100%;padding:13px;margin-top:6px' onclick='hacerLogin()'>Entrar a mi cuenta</button>" +
+        "<p style='font-size:12px;color:#6B7280;text-align:center;margin-top:12px'>Si tu cuenta figura como <b>PENDIENTE</b>, el Administrador debe aprobarla primero.</p>"
+      );
+    }
+
+    async function hacerLogin() {
+      var u = el("lu").value.trim();
+      var pw = el("lp").value.trim();
+      if (!u || !pw) return alert("Ingresa tu usuario y contraseña");
+      try {
+        var r = await fetch(DB + "/usuarios.json");
+        var d = await r.json();
+        var enc = null;
+        for (var k in d) { if (d[k].u == u) enc = d[k]; }
+        if (!enc) return alert("El usuario no existe, regístrate primero.");
+        if (enc.pw != pw) return alert("Contraseña incorrecta.");
+        if ((enc.estado || "").indexOf("PEND") >= 0) return alert("Tu cuenta está PENDIENTE de aprobación por el Admin.");
+        user = { n: enc.n, u: enc.u };
+        sessionStorage.setItem("puja_user", JSON.stringify(user));
+        barra();
+        cerrar();
+        alert("¡Bienvenido, " + user.n + "!");
+      } catch (e) {
+        alert("Error de conexión: " + e.message);
+      }
+    }
+
+    function abrirRegistro() {
+      abrir("Crear cuenta en PUJA LIBRE",
+        "<label>Nombre completo</label><input id='rn' placeholder='Ej. Juan Pérez'>" +
+        "<label>Usuario</label><input id='ru' placeholder='Ej. juanperez'>" +
+        "<label>WhatsApp (privado)</label><input id='rw' placeholder='Ej. 6000-0000'>" +
+        "<label>Contraseña</label><input id='rp' type='password' placeholder='Crea una clave segura'>" +
+        "<button class='btn naranja' style='width:100%;padding:13px;margin-top:6px' onclick='hacerRegistro()'>Registrarme ahora</button>"
+      );
+    }
+
+    async function hacerRegistro() {
+      var n = el("rn").value.trim();
+      var u = el("ru").value.trim();
+      var w = el("rw").value.trim();
+      var pw = el("rp").value.trim();
+      if (!n || !u || !pw) return alert("Completa nombre, usuario y clave.");
+      try {
+        var r = await fetch(DB + "/usuarios.json", {
+          method: "POST",
+          body: JSON.stringify({ n: n, u: u, w: w, pw: pw, estado: "PENDIENTE" })
+        });
+        var j = await r.json();
+        if (j && j.name) {
+          cerrar();
+          alert("¡Registrado con éxito! Quedaste en estado PENDIENTE hasta que el Admin te active.");
+        } else alert("No se pudo guardar el registro.");
+      } catch (e) {
+        alert("Error: " + e.message);
+      }
+    }
+
+    /* NUEVO: Ver productos en los que estoy pujando */
+    async function verMisPujas() {
+      if (!user) return abrirLogin();
+      abrir("🔨 Mis Pujas Participando", "<p style='text-align:center;color:#6B7280'>Cargando tus pujas...</p>");
+      try {
+        var [rProd, rPuj] = await Promise.all([
+          fetch(DB + "/productos.json"),
+          fetch(DB + "/pujas.json")
+        ]);
+        var dProd = await rProd.json() || {};
+        var dPuj = await rPuj.json() || {};
+
+        // Unificar lista de productos reales + actuales
+        var mapaProd = {};
+        for (var k in dProd) {
+          mapaProd[k] = Object.assign({}, dProd[k], { id: k });
+        }
+        productos.forEach(function (p) {
+          if (!mapaProd[p.id]) mapaProd[p.id] = p;
+        });
+
+        // Filtrar pujas del usuario y agrupar por producto
+        var misPorProd = {};
+        var todasPorProd = {};
+        for (var pk in dPuj) {
+          var item = dPuj[pk];
+          var pid = String(item.productoId);
+          if (!todasPorProd[pid]) todasPorProd[pid] = [];
+          todasPorProd[pid].push(item);
+
+          if (item.usuario == user.n) {
+            if (!misPorProd[pid]) misPorProd[pid] = { maxMia: 0, veces: 0, ultimaFecha: 0 };
+            misPorProd[pid].veces++;
+            if (Number(item.puja) > misPorProd[pid].maxMia) misPorProd[pid].maxMia = Number(item.puja);
+            if (Number(item.fecha) > misPorProd[pid].ultimaFecha) misPorProd[pid].ultimaFecha = Number(item.fecha);
+          }
+        }
+
+        var ids = Object.keys(misPorProd);
+        if (!ids.length) {
+          return abrir("🔨 Mis Pujas Participando", "<p style='text-align:center;color:#6B7280;padding:20px 0'>Aún no has pujado en ningún producto. ¡Explora las subastas y haz tu primera oferta!</p>");
+        }
+
+        var h = "<div style='font-size:12.5px;color:#6B7280;margin-bottom:10px'>Participando en <b>" + ids.length + "</b> producto(s):</div>";
+        ids.forEach(function (pid) {
+          var p = mapaProd[pid];
+          if (!p) return;
+          var info = misPorProd[pid];
+          var totalPujas = (todasPorProd[pid] || []).length;
+          var terminada = Number(p.fin) < Date.now();
+          var lider = Number(info.maxMia) >= Number(p.puja);
+
+          var badge = "";
+          if (terminada) {
+            badge = lider
+              ? "<span class='st-badge st-win'>🏆 ¡GANASTE!</span>"
+              : "<span class='st-badge st-end'>❌ Subasta terminada</span>";
+          } else {
+            badge = lider
+              ? "<span class='st-badge st-win'>🥇 Vas ganando</span>"
+              : "<span class='st-badge st-out'>⚠️ Te superaron</span>";
+          }
+
+          h += "<div class='item-row-card'>" +
+                 miniThumb(p) +
+                 "<div style='flex:1;min-width:0'>" +
+                   "<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap'>" +
+                     "<b style='font-size:14px;color:#0A2A44'>" + p.nombre + "</b>" + badge +
+                   "</div>" +
+                   "<div style='font-size:12.5px;color:#374151;margin:5px 0'>" +
+                     "Tu puja más alta: <b>US $" + info.maxMia.toFixed(2) + "</b> (" + info.veces + " puja" + (info.veces > 1 ? "s" : "") + ") · " +
+                     "Puja actual: <b style='color:#0A2A44'>US $" + Number(p.puja).toFixed(2) + "</b>" +
+                   "</div>" +
+                   "<div style='font-size:11.5px;color:#6B7280;margin-bottom:8px'>" +
+                     "Vendedor: <b>" + p.vendedor + "</b> · " + totalPujas + " pujas en total · ⏱️ " + fmt(p.fin - Date.now()) +
+                   "</div>" +
+                   "<div style='display:flex;gap:8px;flex-wrap:wrap'>" +
+                     "<button class='btn azul' onclick='cerrar();abrirDetalle(\"" + p.id + "\")'>Ver subasta y pujas</button>" +
+                     (!terminada && !lider ? "<button class='btn naranja' onclick='cerrar();pujar(\"" + p.id + "\")'>🔨 Subir a $" + (Number(p.puja) + 1).toFixed(2) + "</button>" : "") +
+                   "</div>" +
+                 "</div>" +
+               "</div>";
+        });
+
+        abrir("🔨 Mis Pujas Participando", h);
+      } catch (e) {
+        alert("Error al cargar tus pujas: " + e.message);
+      }
+    }
+
+    async function abrirDetalle(id) {
+      var p = productos.find(function (x) { return x.id == id; });
+      if (!p) return;
+      var img = p.imgs[0];
+      var th = (img && img.indexOf("data:") == 0)
+        ? "<img src='" + img + "' style='width:100%;max-height:340px;object-fit:contain;background:#F8FAFC;border-radius:12px;border:1px solid #E5E7EB'>"
+        : "<div style='font-size:110px;text-align:center;background:#F8FAFC;padding:40px;border-radius:12px'>" + img + "</div>";
+
+      var hist = "<p style='font-size:13px;color:#6B7280;margin:8px 0'>Aún no hay pujas. ¡Sé el primero en ofertar!</p>";
+      try {
+        var r = await fetch(DB + "/pujas.json");
+        var pj = await r.json();
+        if (pj) {
+          var arr = [];
+          for (var k in pj) { if (String(pj[k].productoId) == String(id)) arr.push(pj[k]); }
+          arr.sort(function (a, b) { return b.puja - a.puja; });
+          if (arr.length) {
+            hist = "<div class='hist-box'><div style='font-size:12px;font-weight:800;color:#0A2A44;margin-bottom:6px'>📊 Historial de pujas (" + arr.length + ")</div>";
+            for (var j = 0; j < arr.length; j++) {
+              hist += "<div class='hist-row'>" +
+                        "<span>" + (j == 0 ? "🥇 <b>" + arr[j].usuario + "</b>" : "👤 " + arr[j].usuario) + "</span>" +
+                        "<span><b>$" + Number(arr[j].puja).toFixed(2) + "</b> · <small style='color:#6B7280'>" + new Date(arr[j].fecha).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + "</small></span>" +
+                      "</div>";
+            }
+            hist += "</div>";
+          }
+        }
+      } catch (e) {}
+
+      el("db").innerHTML =
+        "<div class='detail'>" +
+          "<div>" + th +
+            "<div style='margin-top:12px;font-size:13.5px;color:#374151'>" + (p.desc || "Sin descripción adicional.") + "</div>" +
+            "<div style='margin-top:8px;font-size:12px;color:#6B7280'>Categoría: <b>" + p.categoria + "</b></div>" +
+          "</div>" +
+          "<div>" +
+            "<h2 style='margin:0 0 6px;font-size:21px;color:#0A2A44'>" + p.nombre + "</h2>" +
+            "<p style='margin:0 0 10px;font-size:13px'>Vendedor: <b>" + p.vendedor + "</b> <span style='color:#10B981;font-weight:700'>✓ Verificado</span></p>" +
+            "<div style='background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;padding:8px 12px;border-radius:10px;font-size:12px;margin-bottom:12px'>🔒 Teléfono oculto por seguridad. PUJA LIBRE actúa como intermediario.</div>" +
+            "<div style='background:#F8FAFC;padding:12px;border-radius:12px;border:1px solid #E5E7EB'>" +
+              "<div style='font-size:11px;text-transform:uppercase;color:#6B7280;font-weight:700'>Puja actual más alta</div>" +
+              "<div style='font-size:30px;font-weight:800;color:#0A2A44'>US $" + Number(p.puja).toFixed(2) + "</div>" +
+              "<div style='font-size:12.5px;margin-top:4px'>⏱️ Quedan <b><span class='cuenta' data-fin='" + p.fin + "'>" + fmt(p.fin - Date.now()) + "</span></b></div>" +
+              "<div style='font-size:11.5px;color:#6B7280;margin-top:4px'>Inicial $" + p.precioInicial + " · Reserva $" + p.reserva + " · Ref. Final $" + p.precioFinal + "</div>" +
+            "</div>" +
+            hist +
+            "<div style='background:#EFF6FF;border:1px solid #BFDBFE;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5;margin:10px 0;color:#1E3A8A'>" +
+              "<b>📋 Reglas para compradores:</b><br>" +
+              "• Si ganas, pagas por Yappy a PUJA LIBRE en <b>24 horas</b>.<br>" +
+              "• Recibirás un <b>Código de Retiro</b> para coordinar entrega directa con el vendedor.<br>" +
+              "• Tienes <b>48 horas</b> tras recibir para confirmar entrega o reportar inconvenientes." +
+            "</div>" +
+            "<button class='btn naranja' style='width:100%;padding:14px;font-size:15px;margin-bottom:8px' onclick='pujar(\"" + p.id + "\")'>🔨 PUJAR US $" + (Number(p.puja) + 1).toFixed(2) + "</button>" +
+            "<button class='btn btn-ghost' style='width:100%' onclick='agregarCarrito(\"" + p.id + "\")'>🛒 Guardar en mi Carrito</button>" +
+          "</div>" +
+        "</div>";
+      el("md").style.display = "block";
+    }
+
+    async function pujar(id) {
+      if (!user) return abrirLogin();
+      var p = productos.find(function (x) { return x.id == id; });
+      if (!p) return;
+      if (p.fin < Date.now()) return alert("Esta subasta ya terminó.");
+      var nv = Number(p.puja) + 1;
+      try {
+        await fetch(DB + "/pujas.json", {
+          method: "POST",
+          body: JSON.stringify({ productoId: String(id), usuario: user.n, puja: nv, fecha: Date.now() })
+        });
+        await fetch(DB + "/productos/" + id + ".json", {
+          method: "PATCH",
+          body: JSON.stringify({ puja: nv })
+        });
+        p.puja = nv;
+        render();
+        abrirDetalle(id);
+        alert("¡Excelente! Pujaste US $" + nv.toFixed(2));
+      } catch (e) {
+        alert("Error al pujar: " + e.message);
+      }
+    }
+
+    function subirFoto(inp, num) {
+      var f = inp.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var c = document.createElement("canvas");
+          var w = img.width, h = img.height, mx = 800;
+          if (w > mx) { h = h * mx / w; w = mx; }
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          var comp = c.toDataURL("image/jpeg", 0.75);
+          if (num == 1) {
+            foto1 = comp;
+            el("prev").innerHTML = "<img src='" + comp + "' style='max-width:100%;max-height:160px;border-radius:10px;margin-top:6px'>";
+          } else {
+            foto2 = comp;
+            alert("Foto 2 cargada correctamente");
+          }
+        };
+        img.src = e.target.result;
+      };
+      rd.readAsDataURL(f);
+    }
+
+    function abrirVender() {
+      if (!user) return abrirLogin();
+      foto1 = ""; foto2 = "";
+      abrir("Publicar Subasta - Solo Puja",
+        "<label>Nombre del artículo</label><input id='vn' placeholder='Ej. Audífonos Bluetooth Sony'>" +
+        "<label>Categoría</label><select id='vc'><option>Ropa</option><option>Belleza</option><option>Electrónica</option><option>Hogar</option><option>Packs</option><option>Deportes</option><option>Otros</option></select>" +
+        "<label>Foto principal</label><input type='file' accept='image/*' onchange='subirFoto(this,1)'>" +
+        "<div id='prev' style='text-align:center;color:#6B7280;font-size:12px'>Vista previa de imagen</div>" +
+        "<label>Foto secundaria (opcional)</label><input type='file' accept='image/*' onchange='subirFoto(this,2)'>" +
+        "<label>Duración de la subasta</label><select id='vdur'><option value='3'>3 días</option><option value='4'>4 días</option><option value='5'>5 días</option><option value='6' selected>6 días</option></select>" +
+        "<div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px'>" +
+          "<div><label>Precio inicial ($)</label><input id='vini' type='number' placeholder='5'></div>" +
+          "<div><label>Reserva mín. ($)</label><input id='vres' type='number' placeholder='15'></div>" +
+          "<div><label>Ref. final ($)</label><input id='vya' type='number' placeholder='25'></div>" +
+        "</div>" +
+        "<div style='background:#FFF7ED;border:1px solid #FED7AA;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;margin:8px 0 14px;color:#9A3412'>" +
+          "<b>📋 Nota para vendedores:</b><br>" +
+          "• Comisión PUJA LIBRE: <b>10% del precio final</b> (Ej. vendes en $20, recibes $18).<br>" +
+          "• Entrega directa entre comprador y vendedor tras confirmar pago por Yappy." +
+        "</div>" +
+        "<button class='btn naranja' style='width:100%;padding:13px' onclick='publicar()'>Publicar Subasta Ahora</button>"
+      );
+    }
+
+    async function publicar() {
+      var n = el("vn").value.trim();
+      if (!n) return alert("Escribe el nombre del producto.");
+      if (!foto1) { if (!confirm("¿Publicar sin fotografía?")) return; }
+      var ini = Number(el("vini").value) || 5;
+      var res = Number(el("vres").value) || ini;
+      var finP = Number(el("vya").value) || res + 10;
+      var dur = Number(el("vdur").value) || 6;
+      var obj = {
+        nombre: n, puja: ini, precioInicial: ini, reserva: res, precioFinal: finP,
+        categoria: el("vc").value, fin: Date.now() + 3600000 * 24 * dur, duracionDias: dur,
+        imgs: [foto1 || "📦", foto2].filter(function (x) { return x; }), desc: "", vendedor: user.n
+      };
+      try {
+        var r = await fetch(DB + "/productos.json", { method: "POST", body: JSON.stringify(obj) });
+        var j = await r.json();
+        obj.id = j.name;
+        productos.unshift(obj);
+        render();
+        cerrar();
+        alert("¡Subasta publicada con éxito!");
+      } catch (e) {
+        alert("Error al publicar: " + e.message);
+      }
+    }
+
+    /* ACTUALIZADO: Mis Productos (Vendedores) ahora muestra pujas recibidas por cada producto */
+    async function verMis() {
+      if (!user) return abrirLogin();
+      abrir("Mis Productos Publicados", "<p style='text-align:center;color:#6B7280'>Cargando tus productos y pujas recibidas...</p>");
+      try {
+        var [rProd, rPuj] = await Promise.all([
+          fetch(DB + "/productos.json"),
+          fetch(DB + "/pujas.json")
+        ]);
+        var d = await rProd.json() || {};
+        var pj = await rPuj.json() || {};
+
+        var pujasPorProd = {};
+        for (var pk in pj) {
+          var pid = String(pj[pk].productoId);
+          if (!pujasPorProd[pid]) pujasPorProd[pid] = [];
+          pujasPorProd[pid].push(pj[pk]);
+        }
+
+        var mis = [];
+        for (var k in d) {
+          if (d[k].vendedor == user.n) mis.push(Object.assign({}, d[k], { id: k }));
+        }
+        if (!mis.length) return abrir("Mis Productos", "<p style='text-align:center;color:#6B7280;padding:20px 0'>Aún no tienes productos publicados.</p>");
+
+        var h = "";
+        for (var i = 0; i < mis.length; i++) {
+          var p = mis[i];
+          var term = p.fin < Date.now();
+          var est = term
+            ? (Number(p.puja) > Number(p.precioInicial) ? "<span class='st-badge st-win'>✅ VENDIDO</span>" : "<span class='st-badge st-end'>⚠️ Nadie pujó</span>")
+            : "<span class='st-badge st-act'>🟢 Activa</span>";
+
+          var listaPujas = (pujasPorProd[String(p.id)] || []).sort(function (a, b) { return b.puja - a.puja; });
+          var liderTxt = listaPujas.length
+            ? "🥇 Líder: <b>" + listaPujas[0].usuario + "</b> ($" + Number(listaPujas[0].puja).toFixed(2) + ") · Total: <b>" + listaPujas.length + " puja(s)</b>"
+            : "Sin pujas recibidas todavía";
+
+          // Desplegable con las pujas de este producto
+          var detallePujasHtml = "";
+          if (listaPujas.length) {
+            detallePujasHtml = "<div id='vp_" + p.id + "' style='display:none;margin-top:10px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:10px'>" +
+              "<div style='font-size:11.5px;font-weight:800;color:#0A2A44;margin-bottom:6px'>Participantes en este producto:</div>";
+            listaPujas.forEach(function (item, idx) {
+              detallePujasHtml += "<div class='hist-row'>" +
+                "<span>" + (idx == 0 ? "🥇 <b>" + item.usuario + "</b>" : "👤 " + item.usuario) + "</span>" +
+                "<span><b>$" + Number(item.puja).toFixed(2) + "</b> · <small style='color:#6B7280'>" + new Date(item.fecha).toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) + "</small></span>" +
+              "</div>";
+            });
+            detallePujasHtml += "</div>";
+          }
+
+          h += "<div class='item-row-card' style='flex-direction:column'>" +
+                 "<div style='display:flex;gap:12px;width:100%;align-items:flex-start'>" +
+                   miniThumb(p) +
+                   "<div style='flex:1;min-width:0'>" +
+                     "<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px'>" +
+                       "<b style='font-size:14.5px;color:#0A2A44'>" + p.nombre + "</b>" + est +
+                     "</div>" +
+                     "<div style='font-size:13px;color:#111827'>Puja actual: <b>US $" + Number(p.puja).toFixed(2) + "</b> <span style='color:#6B7280;font-size:12px'>(Reserva $" + p.reserva + ")</span></div>" +
+                     "<div style='font-size:12px;color:#2563EB;margin:3px 0'>" + liderTxt + "</div>" +
+                     "<div style='font-size:11.5px;color:#6B7280;margin-bottom:10px'>⏱️ Tiempo restante: " + fmt(p.fin - Date.now()) + "</div>" +
+                     "<div style='display:flex;gap:8px;flex-wrap:wrap'>" +
+                       (listaPujas.length ? "<button class='btn negro' onclick=\"var box=el('vp_" + p.id + "');box.style.display=(box.style.display=='none'?'block':'none')\">📊 Ver pujas (" + listaPujas.length + ")</button>" : "") +
+                       "<button class='btn azul' onclick='editar(\"" + p.id + "\")'>Editar</button>" +
+                       "<button class='btn' style='background:#EF4444;color:#fff' onclick='eliminar(\"" + p.id + "\")'>Eliminar</button>" +
+                       (term && Number(p.puja) <= Number(p.precioInicial) ? "<button class='btn verde' onclick='resub(\"" + p.id + "\")'>Volver a Subastar</button>" : "") +
+                     "</div>" +
+                   "</div>" +
+                 "</div>" +
+                 detallePujasHtml +
+               "</div>";
+        }
+        abrir("Mis Productos y Pujas Recibidas", h);
+      } catch (e) {
+        alert("Error: " + e.message);
+      }
+    }
+
+    async function eliminar(id) {
+      if (!confirm("¿Seguro que deseas eliminar esta subasta?")) return;
+      await fetch(DB + "/productos/" + id + ".json", { method: "DELETE" });
+      productos = productos.filter(function (x) { return x.id != id; });
+      render();
+      alert("Subasta eliminada");
+      verMis();
+    }
+
+    async function editar(id) {
+      var p = productos.find(function (x) { return x.id == id; });
+      if (!p) return;
+      foto1 = "";
+      abrir("Editar Subasta",
+        "<label>Nombre</label><input id='e_n' value='" + p.nombre + "'>" +
+        "<label>Precio inicial</label><input id='e_ini' type='number' value='" + p.precioInicial + "'>" +
+        "<label>Reserva mínima</label><input id='e_res' type='number' value='" + p.reserva + "'>" +
+        "<label>Referencia final</label><input id='e_fin' type='number' value='" + p.precioFinal + "'>" +
+        "<label>Cambiar fotografía</label><input type='file' accept='image/*' onchange='subirFoto(this,1)'><div id='prev'></div>" +
+        "<button class='btn naranja' style='width:100%' onclick='guardarEd(\"" + p.id + "\")'>Guardar Cambios</button>"
+      );
+    }
+
+    async function guardarEd(id) {
+      var upd = {
+        nombre: el("e_n").value,
+        precioInicial: Number(el("e_ini").value),
+        reserva: Number(el("e_res").value),
+        precioFinal: Number(el("e_fin").value)
+      };
+      if (foto1) upd.imgs = [foto1];
+      await fetch(DB + "/productos/" + id + ".json", { method: "PATCH", body: JSON.stringify(upd) });
+      for (var i = 0; i < productos.length; i++) {
+        if (productos[i].id == id) { for (var k in upd) productos[i][k] = upd[k]; }
+      }
+      render();
+      cerrar();
+      alert("Cambios guardados");
+    }
+
+    async function resub(id) {
+      var d = prompt("¿Cuántos días deseas subastarlo? (3 a 6)", "6");
+      if (!d) return;
+      d = Math.max(3, Math.min(6, Number(d)));
+      var p = productos.find(function (x) { return x.id == id; });
+      await fetch(DB + "/productos/" + id + ".json", {
+        method: "PATCH",
+        body: JSON.stringify({ fin: Date.now() + 3600000 * 24 * d, duracionDias: d, puja: p ? p.precioInicial : 5 })
+      });
+      alert("Producto vuelto a subastar");
+      verMis();
+    }
+
+    function agregarCarrito(id) {
+      var p = productos.find(function (x) { return x.id == id; });
+      if (!p) return;
+      if (carrito.some(function (x) { return x.id == id; })) return alert("Este artículo ya está en tu carrito.");
+      carrito.push({ id: p.id, nombre: p.nombre, puja: p.puja, img: p.imgs[0], vendedor: p.vendedor });
+      sessionStorage.setItem("puja_carrito", JSON.stringify(carrito));
+      barra();
+      alert("Agregado al carrito");
+    }
+
+    function verCarrito() {
+      if (!carrito.length) return abrir("Mi Carrito", "<p style='text-align:center;color:#6B7280'>Tu carrito está vacío.</p>");
+      var h = "", tot = 0;
+      for (var i = 0; i < carrito.length; i++) {
+        tot += Number(carrito[i].puja);
+        h += "<div style='display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #E5E7EB'>" +
+               "<span><b>" + carrito[i].nombre + "</b><br><small style='color:#6B7280'>US $" + Number(carrito[i].puja).toFixed(2) + "</small></span>" +
+               "<button class='btn btn-ghost' onclick='quitarC(" + i + ")'>Quitar</button>" +
+             "</div>";
+      }
+      abrir("Mi Carrito", h +
+        "<div style='margin-top:16px;font-size:18px;font-weight:800;text-align:right;color:#0A2A44'>Total a pagar: US $" + tot.toFixed(2) + "</div>" +
+        "<div style='background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;padding:12px;border-radius:10px;font-size:13px;margin-top:12px'>📲 Realiza el pago por <b>Yappy</b> a PUJA LIBRE y envía tu comprobante por WhatsApp al Administrador para liberar tu Código de Retiro.</div>"
+      );
+    }
+
+    function quitarC(i) {
+      carrito.splice(i, 1);
+      sessionStorage.setItem("puja_carrito", JSON.stringify(carrito));
+      barra();
+      verCarrito();
+    }
+
+    async function verGanados() {
+      if (!user) return abrirLogin();
+      try {
+        var r = await fetch(DB + "/pujas.json");
+        var pj = await r.json();
+        var mis = [];
+        for (var k in pj) { if (pj[k].usuario == user.n) mis.push(pj[k]); }
+        var gan = [];
+        for (var i = 0; i < productos.length; i++) {
+          var p = productos[i];
+          if (p.fin < Date.now()) {
+            for (var j = 0; j < mis.length; j++) {
+              if (String(mis[j].productoId) == String(p.id) && Number(mis[j].puja) == Number(p.puja)) gan.push(p);
+            }
+          }
+        }
+        if (!gan.length) return abrir("Mis Subastas Ganadas", "<p style='text-align:center;color:#6B7280'>Aún no tienes subastas ganadas. ¡Sigue pujando!</p>");
+        var h = "";
+        for (var i = 0; i < gan.length; i++) {
+          h += "<div style='display:flex;justify-content:space-between;align-items:center;background:#F8FAFC;padding:12px;border-radius:10px;margin:8px 0'>" +
+                 "<span>🏆 <b>" + gan[i].nombre + "</b><br>Ganado por US $" + Number(gan[i].puja).toFixed(2) + "</span>" +
+                 "<button class='btn naranja' onclick='agregarCarrito(\"" + gan[i].id + "\")'>Al Carrito</button>" +
+               "</div>";
+        }
+        abrir("Mis Subastas Ganadas", h);
+      } catch (e) {
+        alert("Error: " + e.message);
+      }
+    }
+
+    function comoFunciona() {
+      abrir("¿Cómo funciona PUJA LIBRE?",
+        "<div style='font-size:13.5px;line-height:1.6;color:#374151'>" +
+        "<p><b>1️⃣ Regístrate:</b> Crea tu cuenta con nombre, usuario, WhatsApp y clave. Tu cuenta queda <b>PENDIENTE</b> hasta que el Admin la apruebe. Tu WhatsApp nunca es público.</p>" +
+        "<p><b>2️⃣ Pujar es gratis:</b> Abre cualquier artículo y pulsa <b>🔨 PUJAR</b>. Cada puja sube $1. Solo paga quien gana al final.</p>" +
+        "<p><b>3️⃣ Historial transparente:</b> Mira en tiempo real quién va de 🥇 <b>LÍDER</b> y cuánto ha ofertado.</p>" +
+        "<p><b>4️⃣ Pago protegido por Yappy:</b> Cuando el reloj llega a 0, el ganador paga por Yappy a PUJA LIBRE y envía captura por WhatsApp.</p>" +
+        "<p><b>5️⃣ Código de Retiro y Entrega:</b> Al confirmar pago, se genera un código (ej. <code>PL-4829-17</code>) y se desbloquea el contacto para coordinar la entrega directa.</p>" +
+        "<p><b>6️⃣ Garantía de 48 horas:</b> Tienes 48 horas tras la entrega para confirmar recepción o reportar algún problema antes de liberar el pago al vendedor (comisión 10%).</p>" +
+        "</div>"
+      );
+    }
+
+    async function cargarFB() {
+      el("estado").innerText = "Sincronizando...";
+      try {
+        var r = await fetch(DB + "/productos.json");
+        var d = await r.json();
+        if (d) {
+          var arr = [];
+          for (var k in d) { arr.push(Object.assign({}, d[k], { id: k })); }
+          if (arr.length) {
+            productos = arr;
+            el("estado").innerText = "🟢 En vivo · " + arr.length + " subastas";
+          } else {
+            el("estado").innerText = "Mostrando subastas de ejemplo";
+          }
+        } else {
+          el("estado").innerText = "Sin conexión · Ejemplos";
+        }
+      } catch (e) {
+        el("estado").innerText = "Modo local (ejemplos)";
+      }
+      render();
+    }
+
+    setInterval(function () {
+      var els = document.querySelectorAll(".cuenta");
+      for (var i = 0; i < els.length; i++) {
+        var fin = Number(els[i].getAttribute("data-fin"));
+        els[i].innerText = fmt(fin - Date.now());
+      }
+    }, 1000);
+
+    function activarNav(btn) {
+      document.querySelectorAll('.app-bottom button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+
+    renderCats();
+    barra();
+    render();
+    cargarFB();
+  </script>
+
+  <!-- Barra de navegación inferior tipo App -->
+  <div class="app-bottom">
+    <button class="active" onclick="activarNav(this);window.scrollTo({top:0,behavior:'smooth'})">
+      <span class="ico">🏠</span>Inicio
+    </button>
+    <button onclick="activarNav(this);var s=el('busc');if(s){s.focus();window.scrollTo({top:0,behavior:'smooth'})}">
+      <span class="ico">🔍</span>Buscar
+    </button>
+    <button onclick="activarNav(this);verMisPujas()">
+      <span class="ico">🔨</span>Mis Pujas
+    </button>
+    <button onclick="activarNav(this);abrirVender()">
+      <span class="ico">➕</span>Vender
+    </button>
+    <button onclick="activarNav(this);verMis()">
+      <span class="ico">👤</span>Mis Ventas
+    </button>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
